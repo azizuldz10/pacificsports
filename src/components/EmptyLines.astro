@@ -1,0 +1,8 @@
+---
+interface Props { lines?: number; class?: string }
+const { lines = 2, class: className } = Astro.props;
+---
+
+<div class:list={['empty-lines', className]} aria-hidden="true">
+  {Array.from({ length: lines }, () => <span></span>)}
+</div>

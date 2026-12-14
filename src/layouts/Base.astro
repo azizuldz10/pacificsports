@@ -1,0 +1,34 @@
+---
+import { getImage } from 'astro:assets';
+import logo from '../../logo.png';
+import { content } from '../data/site';
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-800-italic.css';
+import '../styles/global.css';
+
+const favicon = await getImage({ src: logo, width: 96, format: 'png' });
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+
+if (content.indexable && !Astro.site) {
+  throw new Error('Isi SITE_URL dengan domain produksi sebelum mengaktifkan indexable.');
+}
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#082d55" />
+    <title>{content.title}</title>
+    {content.description && <meta name="description" content={content.description} />}
+    <meta name="robots" content={content.indexable ? 'index, follow' : 'noindex, follow'} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" href={favicon.src} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Langsung ke konten</a>
+    <slot />
+  </body>
+</html>
