@@ -1,10 +1,10 @@
 # Pacific Sports
 
-Halaman Astro statis untuk penjualan jaring safety, olahraga, tambak, dan kebutuhan lainnya. Layanan pendukung mencakup suplai jaring serta kontraktor pemasangan. Logo asli tidak diubah; Astro menghasilkan versi WebP yang lebih kecil untuk browser.
+Halaman Astro statis untuk penjualan aneka jaring. Layanan pendukung mencakup suplai jaring serta kontraktor pemasangan. Logo asli tidak diubah; Astro menghasilkan versi WebP yang lebih kecil untuk browser.
 
-Banner utama menggunakan `banner.png` dari pemilik, ditampilkan utuh di bawah header. Astro membuat empat ukuran WebP responsif saat build. Judul, deskripsi, serta tombol produk tetap berupa HTML di bawah banner; di HP susunannya menjadi satu kolom.
+Banner utama menggunakan `banner.png` dari pemilik dan tampil utuh selebar layar di bawah header. Judul, deskripsi, dan tombol produk berada di bawah banner. Astro membuat empat ukuran WebP responsif saat build.
 
-Banner diperiksa di browser pada lebar 320, 390, 768, 820, 821, 1440, 1920, dan 2172 px. Rasio 3:1 dipertahankan, tanpa pemotongan atau overflow horizontal. Gambar diprioritaskan saat halaman dibuka dan memiliki teks alternatif.
+Banner diperiksa di browser pada beberapa lebar layar dari 320 hingga 2560 px. Gambar mempertahankan rasio 3:1, memiliki teks alternatif, dan diprioritaskan saat halaman dibuka.
 
 ## Menjalankan
 
@@ -33,6 +33,7 @@ Edit `src/data/site.ts`. Semua teks dirender sebagai teks biasa, bukan HTML. Set
 | `description` | Deskripsi website untuk mesin pencari |
 | `hero.title`, `hero.description` | Judul dan deskripsi bagian pembuka |
 | `productsIntro` | Pengantar katalog jaring |
+| `productTypes` | Daftar jenis jaring yang dijual |
 | `products` | Daftar produk: `name`, `description`, `image`, `imageAlt` |
 | `services` | Daftar layanan: `title`, `description` |
 | `orderSteps` | Alur pemesanan: `title`, `description` |
@@ -42,9 +43,9 @@ Edit `src/data/site.ts`. Semua teks dirender sebagai teks biasa, bukan HTML. Set
 | `contact.email`, `contact.address` | Email dan alamat yang ingin ditampilkan |
 | `contact.coordinates` | Latitude/longitude untuk tautan lokasi; `null` jika belum ada |
 
-Untuk foto produk, simpan berkas di `public/images/`, lalu isi `image` dengan `/images/nama-file.webp`. Gunakan foto WebP/AVIF yang sudah dikompres dan isi `imageAlt` sesuai isi foto. Kategori produk tampil sebagai kartu teks selama foto belum tersedia. Tombol WhatsApp hanya muncul setelah nomor valid diisi; tidak ada nomor atau tautan pesanan contoh.
+Untuk foto produk, simpan berkas di folder utama proyek dan isi `image` dengan nama berkas. Astro menghasilkan WebP responsif dari foto tersebut. Foto WebP/AVIF yang sudah dikompres di `public/images/` juga bisa digunakan lewat `/images/nama-file.webp`. Isi `imageAlt` sesuai isi foto. Kategori produk tampil sebagai kartu teks selama foto belum tersedia. Tombol WhatsApp hanya muncul setelah nomor valid diisi dan memakai nomor dari data kontak.
 
-Portofolio memakai `porto1.jpeg` sampai `porto4.jpeg` dari pemilik. Untuk menambahkan foto pengerjaan, simpan berkas JPEG/JPG/PNG/WebP/AVIF di folder utama proyek, lalu tambahkan `title`, nama berkas pada `image`, dan `imageAlt` ke `projects` di `src/data/site.ts`. Astro mengoptimalkan thumbnail menjadi WebP responsif dan memuatnya secara lazy. Klik foto membuka gambar asli di tab baru. Build akan berhenti jika berkas foto yang dirujuk tidak ditemukan. Bagian Portofolio dan tautan navigasinya tampil ketika `projects` berisi foto.
+Untuk menambahkan foto pengerjaan, simpan berkas JPEG/JPG/PNG/WebP/AVIF di folder utama proyek, lalu tambahkan `title`, nama berkas pada `image`, dan `imageAlt` ke `projects` di `src/data/site.ts`. Astro mengoptimalkan thumbnail menjadi WebP responsif dan memuatnya secara lazy. Klik foto membuka gambar asli di tab baru. Build akan berhenti jika berkas foto yang dirujuk tidak ditemukan. Bagian Portofolio dan tautan navigasinya tampil ketika `projects` berisi foto.
 
 Galeri memakai dua kolom di desktop dan satu kolom sampai lebar 820 px. Thumbnail memakai bingkai 4:3; gambar utuh tersedia lewat klik foto. Galeri diperiksa pada lebar 320, 390, 768, 820, 821, 1023, 1024, dan 1440 px, termasuk menu saat HP mendatar dan pembukaan foto asli di tab baru. Judul foto bersifat deskriptif; nama lokasi dan tanggal proyek belum diisi.
 
@@ -87,7 +88,7 @@ Font Barlow disimpan lokal melalui Fontsource: 400 untuk isi, 600 untuk navigasi
 
 Penyesuaian aksesibilitas terhadap konsep: teks tombol oranye menggunakan biru tua agar kontras cukup. Logo pada implementasi menggunakan file asli, bukan reproduksi dari gambar konsep. Pada HP, navigasi menjadi menu native yang mendukung tombol Escape dan menutup setelah tautan dipilih.
 
-Copy utama berasal dari `src/data/site.ts`. Penjualan produk jaring menjadi fokus pembuka dan katalog; supplier serta kontraktor pemasangan menjadi layanan pendukung. Kategori safety, olahraga, dan tambak mengikuti keterangan pemilik. Tidak ada klaim rating, sertifikasi, kapasitas beban, garansi, jumlah pelanggan, atau portofolio contoh.
+Copy utama berasal dari `src/data/site.ts`. Penjualan produk jaring menjadi fokus pembuka dan katalog; supplier serta kontraktor pemasangan menjadi layanan pendukung. Tidak ada klaim rating, sertifikasi, kapasitas beban, garansi, jumlah pelanggan, atau portofolio contoh.
 
 ## Verifikasi implementasi
 
@@ -98,7 +99,7 @@ Konsep awal dan screenshot browser diperiksa langsung dengan `view_image`. Setel
 | Aspek | Hasil pemeriksaan / penyesuaian |
 | --- | --- |
 | Copy | Konten awal mengikuti kategori dan layanan yang dikonfirmasi pemilik |
-| Layout | Banner lebar, pengantar dua kolom, Produk, Layanan, Cara Pemesanan, Kontak, lalu footer; pengantar, produk, dan alur pemesanan menjadi satu kolom di HP |
+| Layout | Banner selebar layar dengan pengantar dua kolom di bawahnya, disusul Produk, Layanan, Cara Pemesanan, Kontak, lalu footer. Pengantar, produk, dan alur pemesanan menjadi satu kolom di HP |
 | Tipografi | Barlow lokal konsisten; ukuran judul dan tombol dirapikan setelah membandingkan screenshot |
 | Warna | Putih, biru tua, dan oranye mengikuti token; teks tombol oranye sengaja navy untuk kontras 4,85:1 |
 | Aset | Logo serta banner asli dimuat sebagai WebP; banner mempertahankan rasio asli 3:1 agar isinya tidak terpotong |

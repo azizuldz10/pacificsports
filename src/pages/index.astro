@@ -8,7 +8,7 @@ import Footer from '../components/Footer.astro';
 import EmptyLines from '../components/EmptyLines.astro';
 import { content } from '../data/site';
 
-const projectImages = import.meta.glob<{ default: ImageMetadata }>('../../*.{jpeg,jpg,png,webp,avif}', { eager: true });
+const localImages = import.meta.glob<{ default: ImageMetadata }>('../../*.{jpeg,jpg,png,webp,avif}', { eager: true });
 
 const whatsapp = content.contact.whatsapp.trim();
 if (whatsapp && !/^[1-9]\d{7,14}$/.test(whatsapp)) {
@@ -29,11 +29,11 @@ const mapsHref = coordinates
       <Image
         class="hero-banner"
         src={banner}
-        alt="Pacific Sports, supplier aneka jaring untuk olahraga, pengamanan, dan tambak."
+        alt="Pacific Sports, supplier aneka jaring."
         widths={[480, 960, 1440, 2172]}
         sizes="100vw"
         format="webp"
-        quality={85}
+        quality={80}
         loading="eager"
         fetchpriority="high"
       />
@@ -51,16 +51,39 @@ const mapsHref = coordinates
       <div class="shell">
         <h2 class="section-title" id="produk-title">Produk Jaring</h2>
         {content.productsIntro && <p class="section-intro">{content.productsIntro}</p>}
+        {content.productTypes.length > 0 && (
+          <ul class="product-types">
+            {content.productTypes.map((name) => <li>{name}</li>)}
+          </ul>
+        )}
         <div class="product-grid">
-          {content.products.length ? content.products.map((product) => (
-            <article class:list={['product', { 'product-text': !product.image }]}>
-              {product.image ? (
-                <img class="product-image" src={product.image} alt={product.imageAlt || product.name} width="640" height="480" loading="lazy" decoding="async" />
-              ) : null}
-              <h3>{product.name}</h3>
-              {product.description && <p>{product.description}</p>}
-            </article>
-          )) : Array.from({ length: 3 }, () => (
+          {content.products.length ? content.products.map((product) => {
+            const image = localImages[`../../${product.image}`]?.default;
+            const alt = product.imageAlt || product.name;
+            return (
+              <article class:list={['product', { 'product-text': !product.image }]}>
+                {image ? (
+                  <Image
+                    class="product-image"
+                    src={image}
+                    alt={alt}
+                    width={800}
+                    height={600}
+                    widths={[480, 800]}
+                    sizes="(max-width: 820px) 90vw, min(30vw, 414px)"
+                    format="webp"
+                    quality={72}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : product.image && (
+                  <img class="product-image" src={product.image} alt={alt} width="640" height="480" loading="lazy" decoding="async" />
+                )}
+                <h3>{product.name}</h3>
+                {product.description && <p>{product.description}</p>}
+              </article>
+            );
+          }) : Array.from({ length: 3 }, () => (
             <div class="product-slot" aria-hidden="true">
               <div class="empty-media"></div>
               <EmptyLines />
@@ -106,7 +129,7 @@ const mapsHref = coordinates
         <p class="section-intro">Dokumentasi pengerjaan dan pemasangan jaring Pacific Sports. Klik foto untuk melihat ukuran penuh.</p>
         <div class="project-grid">
           {content.projects.map((project) => {
-            const image = projectImages[`../../${project.image}`]?.default;
+            const image = localImages[`../../${project.image}`]?.default;
             if (!image) throw new Error(`Foto portofolio "${project.image}" tidak ditemukan di folder proyek.`);
             return (
               <figure class="project">
@@ -116,10 +139,10 @@ const mapsHref = coordinates
                     src={image}
                     alt={project.imageAlt || project.title}
                     width={960}
-                    widths={[480, 960]}
-                    sizes="(max-width: 820px) 100vw, 640px"
+                    widths={[480, 768, 960]}
+                    sizes="(max-width: 820px) 91vw, min(45vw, 630px)"
                     format="webp"
-                    quality={75}
+                    quality={70}
                     loading="lazy"
                     decoding="async"
                   />

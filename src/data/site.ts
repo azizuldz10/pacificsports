@@ -22,6 +22,7 @@ interface SiteContent {
   description: string;
   hero: { title: string; description: string };
   productsIntro: string;
+  productTypes: string[];
   products: Product[];
   services: Service[];
   orderSteps: { title: string; description: string }[];
@@ -40,35 +41,65 @@ export const content: SiteContent = {
   indexable: false,
   title: 'Jual Jaring & Jasa Pasang Bekasi | Pacific Sports',
   description:
-    'Pacific Sports di Bekasi melayani penjualan jaring safety, olahraga, dan tambak, suplai kebutuhan proyek, serta jasa kontraktor pemasangan jaring.',
+    'Pacific Sports di Bekasi menjual jaring futsal, golf, voli, badminton, gawang, safety, kasa, paranet, dan keramba, serta melayani jasa pemasangan.',
   hero: {
     title: 'Jaring Berkualitas,\nSiap untuk Kebutuhan Anda.',
     description:
-      'Dari jaring safety, olahraga, hingga tambak. Pacific Sports melayani penjualan dan suplai jaring, lengkap dengan jasa kontraktor pemasangan sesuai kebutuhan Anda.',
+      'Pacific Sports menjual berbagai jenis jaring untuk lapangan olahraga, pengamanan area, dan kebutuhan proyek. Kami juga melayani suplai dan pemasangan jaring.',
   },
   productsIntro:
-    'Temukan jaring untuk kebutuhan safety, olahraga, tambak, dan penggunaan lainnya. Sampaikan fungsi, ukuran, serta jumlah kebutuhan agar pilihan produk sesuai dengan proyek Anda.',
+    'Sampaikan fungsi, ukuran, serta jumlah kebutuhan agar pilihan jaring sesuai dengan proyek Anda.',
+  productTypes: [
+    'Jaring Safety / Pengaman',
+    'Jaring Pembatas Lapangan',
+    'Jaring Futsal',
+    'Jaring Gawang',
+    'Jaring Voli',
+    'Jaring Badminton',
+    'Jaring Golf',
+    'Jaring Kasa',
+    'Jaring Angkat',
+    'Paranet',
+    'Jaring Keramba',
+  ],
   products: [
     {
       name: 'Jaring Safety',
       description:
         'Untuk kebutuhan pembatas dan pengamanan area. Spesifikasi jaring dibahas berdasarkan fungsi, kondisi lokasi, dan persyaratan proyek.',
-      image: '',
-      imageAlt: '',
+      image: 'safety.jpeg',
+      imageAlt: 'Gulungan jaring safety biru dengan anyaman rapat.',
     },
     {
       name: 'Jaring Olahraga',
       description:
         'Untuk lapangan dan fasilitas olahraga, termasuk futsal, voli, dan badminton. Pilih jenis serta ukuran jaring sesuai penggunaan.',
-      image: '',
-      imageAlt: '',
+      image: 'jaring lapangan outdoor.jpeg',
+      imageAlt: 'Jaring hijau di sisi lapangan olahraga luar ruangan.',
     },
     {
-      name: 'Jaring Tambak',
-      description:
-        'Untuk kebutuhan tambak dan budidaya perairan. Sampaikan jenis penggunaan, ukuran, dan jumlah kebutuhan untuk menyesuaikan pengadaan.',
-      image: '',
-      imageAlt: '',
+      name: 'Jaring Gawang',
+      description: 'Untuk gawang sepak bola dan futsal. Ukuran jaring mengikuti rangka gawang.',
+      image: 'gawang.jpeg',
+      imageAlt: 'Jaring putih terpasang pada rangka gawang di tepi lapangan.',
+    },
+    {
+      name: 'Jaring Kasa',
+      description: 'Jaring bermata rapat.',
+      image: 'kasa.jpeg',
+      imageAlt: 'Jaring kasa hijau dengan lubang pengikat pada bagian tepi.',
+    },
+    {
+      name: 'Jaring Angkat',
+      description: 'Jaring tali dengan loop pengikat di bagian tepi. Sampaikan ukuran dan kebutuhan pemakaian saat memesan.',
+      image: 'produk-jaringangkat.jpeg',
+      imageAlt: 'Jaring angkat dari tali putih dengan loop pengikat di bagian tepi.',
+    },
+    {
+      name: 'Safety Net Bersimpul',
+      description: 'Jaring pengaman dengan simpul di setiap pertemuan tali.',
+      image: 'produk-safetynet.jpeg',
+      imageAlt: 'Detail simpul dan bukaan pada jaring pengaman berwarna gelap.',
     },
   ],
   services: [
@@ -120,6 +151,31 @@ export const content: SiteContent = {
       title: 'Jaring pembatas lapangan olahraga',
       image: 'porto4.jpeg',
       imageAlt: 'Detail jaring biru di sisi lapangan rumput sintetis.',
+    },
+    {
+      title: 'Jaring keliling lapangan rumput sintetis',
+      image: 'portofolio tambahan.jpeg',
+      imageAlt: 'Jaring mengelilingi lapangan rumput sintetis yang sedang dikerjakan.',
+    },
+    {
+      title: 'Jaring pembatas di sisi lapangan',
+      image: 'portofolio tambahan2.jpeg',
+      imageAlt: 'Jaring pembatas tinggi ditopang deretan tiang putih di sisi lapangan.',
+    },
+    {
+      title: 'Pengerjaan jaring angkat',
+      image: 'porto10.jpeg',
+      imageAlt: 'Dua orang membentangkan jaring tali putih di area pengerjaan.',
+    },
+    {
+      title: 'Detail anyaman jaring tali',
+      image: 'porto11.jpeg',
+      imageAlt: 'Detail simpul jaring tali putih yang dibentangkan di atas tumpukan jaring.',
+    },
+    {
+      title: 'Jaring angkat dibentangkan',
+      image: 'porto12.jpeg',
+      imageAlt: 'Jaring angkat bertali putih dibentangkan sehingga bentuk dan tepinya terlihat.',
     },
   ],
   contact: {
