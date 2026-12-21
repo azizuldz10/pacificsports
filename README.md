@@ -49,7 +49,7 @@ Untuk menambahkan foto pengerjaan, simpan berkas JPEG/JPG/PNG/WebP/AVIF di folde
 
 Galeri memakai dua kolom di desktop dan satu kolom sampai lebar 820 px. Thumbnail memakai bingkai 4:3; gambar utuh tersedia lewat klik foto. Galeri diperiksa pada lebar 320, 390, 768, 820, 821, 1023, 1024, dan 1440 px, termasuk menu saat HP mendatar dan pembukaan foto asli di tab baru. Judul foto bersifat deskriptif; nama lokasi dan tanggal proyek belum diisi.
 
-`indexable` masih `false` selama tahap preview. Setelah konten dan domain produksi siap, isi environment variable `SITE_URL` dengan URL HTTPS domain asli, lalu ubah `indexable` ke `true`. Build menolak pengindeksan tanpa domain agar canonical tidak mengarah ke domain contoh. Harga, spesifikasi teknis, sertifikasi, cakupan wilayah, ulasan, foto, dan riwayat proyek menunggu data bisnis asli.
+Build produksi mengizinkan pengindeksan saat `indexable` bernilai `true`. Preview development memakai `noindex`. Canonical dan sitemap memakai `https://pacificsports.id` atau nilai `SITE_URL` dari konfigurasi build. Artikel di `src/data/articles.ts` terbit di `/artikel/` dan masuk ke `/sitemap.xml`. Harga, spesifikasi teknis, sertifikasi, cakupan wilayah, ulasan, foto, dan riwayat proyek menunggu data bisnis asli.
 
 WhatsApp `+62 852-2070-5156`, alamat Sukatani, Kabupaten Bekasi, serta koordinat mengikuti data pemilik. Tautan lokasi memakai [Maps URLs resmi Google](https://developers.google.com/maps/documentation/urls/get-started), tanpa embed peta pada halaman. Identitas Bekasi di judul halaman menyatakan lokasi bisnis, bukan janji cakupan pemasangan untuk wilayah yang belum dikonfirmasi.
 

@@ -33,7 +33,7 @@ section { scroll-margin-top: 24px; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 110px; }
 .brand { flex-shrink: 0; width: 200px; }
 .brand img { width: 100%; }
-.desktop-nav { display: flex; align-items: center; gap: clamp(20px, 3.5vw, 40px); }
+.desktop-nav { display: flex; align-items: center; gap: clamp(20px, 2.5vw, 40px); }
 .desktop-nav a { padding-block: 12px; font-size: 18px; font-weight: 600; }
 .desktop-nav a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 7px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 50px; padding: 13px 24px; font-size: 20px; font-weight: 600; line-height: 1.2; }
@@ -96,6 +96,21 @@ section { scroll-margin-top: 24px; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .project > a { display: block; background: var(--surface); }
 .project-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 20%; }
+
+.article-list, .article-body { max-width: 720px; }
+.article-list .service-row { background: var(--surface); }
+.article-list h2 { font-size: 24px; line-height: 1.25; }
+.article-list a, .article-back { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.article-title { margin-top: 16px; font-size: clamp(32px, 5vw, 52px); font-weight: 800; font-style: italic; line-height: 1.08; text-wrap: balance; }
+.article-byline { margin-top: 12px; color: var(--muted); }
+.article-summary { margin-top: 16px; font-size: 20px; }
+.article-image { width: 100%; margin-top: 24px; }
+.article-body section { margin-top: 32px; }
+.article-body h2 { font-size: 26px; line-height: 1.2; }
+.article-body section p { margin-top: 12px; }
+.article-body li + li { margin-top: 6px; }
+.article-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.article-actions .button { min-width: 0; text-align: center; }
 
 .contact { padding-block: 56px; background: var(--navy); color: var(--white); }
 .contact-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }

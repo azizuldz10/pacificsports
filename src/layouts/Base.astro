@@ -7,10 +7,20 @@ import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-800-italic.css';
 import '../styles/global.css';
 
-const favicon = await getImage({ src: logo, width: 96, format: 'png' });
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+interface Props {
+  title?: string;
+  description?: string;
+  structuredData?: Record<string, unknown>;
+}
 
-if (content.indexable && !Astro.site) {
+const { title = content.title, description = content.description, structuredData } = Astro.props;
+const favicon = await getImage({ src: logo, width: 96, format: 'png' });
+const pathname = Astro.url.pathname;
+const canonicalPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+const canonical = Astro.site ? new URL(canonicalPath, Astro.site) : undefined;
+const indexable = import.meta.env.PROD && content.indexable;
+
+if (indexable && !Astro.site) {
   throw new Error('Isi SITE_URL dengan domain produksi sebelum mengaktifkan indexable.');
 }
 ---
@@ -29,10 +39,11 @@ if (content.indexable && !Astro.site) {
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#082d55" />
-    <title>{content.title}</title>
-    {content.description && <meta name="description" content={content.description} />}
-    <meta name="robots" content={content.indexable ? 'index, follow' : 'noindex, follow'} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="robots" content={indexable ? 'index, follow' : 'noindex, follow'} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />}
     <link rel="icon" type="image/png" href={favicon.src} />
   </head>
   <body>

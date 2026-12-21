@@ -1,0 +1,63 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { articles } from '../../data/articles';
+import { whatsappHref } from '../../data/site';
+
+export function getStaticPaths() {
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { article } = Astro.props;
+const structuredData = Astro.site ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  mainEntityOfPage: new URL(`/artikel/${article.slug}/`, Astro.site).href,
+  image: new URL(article.image.src, Astro.site).href,
+  author: { '@type': 'Organization', name: 'Pacific Sports', url: new URL('/', Astro.site).href },
+} : undefined;
+---
+
+<Base title={`${article.title} | Pacific Sports`} description={article.description} structuredData={structuredData}>
+  <Header />
+  <main id="main" class="section" tabindex="-1">
+    <div class="shell">
+      <article class="article-body">
+        <a class="article-back" href="/artikel/">Semua artikel</a>
+        <h1 class="article-title">{article.title}</h1>
+        <p class="article-byline">Oleh Pacific Sports</p>
+        <p class="article-summary">{article.description}</p>
+        <Image
+          class="article-image"
+          src={article.image}
+          alt={article.imageAlt}
+          width={800}
+          height={450}
+          widths={[480, 800]}
+          sizes="(max-width: 820px) 91vw, 720px"
+          format="webp"
+          quality={75}
+          loading="eager"
+        />
+        {article.sections.map(({ heading, paragraphs, checklist }) => (
+          <section>
+            <h2>{heading}</h2>
+            {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {checklist && <ul>{checklist.map((item) => <li>{item}</li>)}</ul>}
+          </section>
+        ))}
+        <div class="article-actions">
+          {whatsappHref && <a class="button button-orange" href={whatsappHref}>Minta penawaran via WhatsApp</a>}
+          <a class="button button-navy" href="/#produk">Lihat produk jaring</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <Footer />
+</Base>

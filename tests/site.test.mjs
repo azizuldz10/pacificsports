@@ -28,3 +28,21 @@ test('pengindeksan dan tautan kontak mengikuti konten yang diisi pemilik', () =>
   else assert.ok(html.includes(`href="https://wa.me/${content.contact.whatsapp}"`));
   if (!content.contact.email) assert.doesNotMatch(html, /href="mailto:/);
 });
+
+test('halaman artikel memiliki canonical dan tercantum di sitemap', () => {
+  const sitemap = readFileSync(new URL('sitemap.xml', build), 'utf8');
+  const articleIndex = readFileSync(new URL('artikel/index.html', build), 'utf8');
+  const homeUrl = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+  assert.ok(homeUrl, 'Canonical beranda harus tersedia');
+  assert.ok(html.includes('href="/artikel/"'), 'Beranda harus menautkan daftar artikel');
+
+  const articlePaths = [...articleIndex.matchAll(/href="(\/artikel\/[^/"]+\/)"/g)].map((match) => match[1]);
+  assert.ok(articlePaths.length > 0, 'Daftar artikel harus menautkan artikel');
+
+  for (const pathname of ['/artikel/', ...articlePaths]) {
+    const url = new URL(pathname, homeUrl).href;
+    const page = readFileSync(new URL(`.${pathname}index.html`, build), 'utf8');
+    assert.ok(page.includes(`rel="canonical" href="${url}"`), `Canonical salah untuk ${pathname}`);
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Sitemap belum memuat ${pathname}`);
+  }
+});

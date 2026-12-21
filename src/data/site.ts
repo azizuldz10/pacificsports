@@ -36,12 +36,11 @@ interface SiteContent {
   };
 }
 
-// Aktifkan indexable setelah konten dan domain produksi siap.
 export const content: SiteContent = {
-  indexable: false,
-  title: 'Jual Jaring & Jasa Pasang Bekasi | Pacific Sports',
+  indexable: true,
+  title: 'Jual Jaring & Jasa Pasang di Bekasi | Pacific Sports',
   description:
-    'Pacific Sports di Bekasi menjual jaring futsal, golf, voli, badminton, gawang, safety, kasa, paranet, dan keramba, serta melayani jasa pemasangan.',
+    'Pesan jaring futsal, gawang, safety, kasa, dan jaring angkat di Pacific Sports Bekasi. Tanyakan ukuran, suplai proyek, dan jasa pasang lewat WhatsApp.',
   hero: {
     title: 'Jaring Berkualitas,\nSiap untuk Kebutuhan Anda.',
     description:
@@ -191,3 +190,9 @@ export const content: SiteContent = {
     },
   },
 };
+
+export const whatsapp = content.contact.whatsapp.trim();
+if (whatsapp && !/^[1-9]\d{7,14}$/.test(whatsapp)) {
+  throw new Error('Nomor WhatsApp harus berupa 8–15 angka, diawali kode negara tanpa + atau 0 lokal.');
+}
+export const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : undefined;

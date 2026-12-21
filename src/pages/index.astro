@@ -6,23 +6,34 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import EmptyLines from '../components/EmptyLines.astro';
-import { content } from '../data/site';
+import { content, whatsapp, whatsappHref } from '../data/site';
 
 const localImages = import.meta.glob<{ default: ImageMetadata }>('../../*.{jpeg,jpg,png,webp,avif}', { eager: true });
 
-const whatsapp = content.contact.whatsapp.trim();
-if (whatsapp && !/^[1-9]\d{7,14}$/.test(whatsapp)) {
-  throw new Error('Nomor WhatsApp harus berupa 8–15 angka, diawali kode negara tanpa + atau 0 lokal.');
-}
-const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : undefined;
 const coordinates = content.contact.coordinates;
 const hasContact = Boolean(whatsapp || content.contact.email || content.contact.address || coordinates);
 const mapsHref = coordinates
   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${coordinates.latitude},${coordinates.longitude}`)}`
   : undefined;
+const business = Astro.site && content.contact.address ? {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Pacific Sports',
+  url: new URL('/', Astro.site).href,
+  description: content.description,
+  telephone: whatsapp ? `+${whatsapp}` : undefined,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: content.contact.address.replaceAll('\n', ' '),
+    addressLocality: 'Kabupaten Bekasi',
+    addressRegion: 'Jawa Barat',
+    addressCountry: 'ID',
+  },
+  geo: coordinates ? { '@type': 'GeoCoordinates', ...coordinates } : undefined,
+} : undefined;
 ---
 
-<Base>
+<Base structuredData={business}>
   <Header />
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">

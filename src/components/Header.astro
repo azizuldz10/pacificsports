@@ -3,31 +3,33 @@ import { Image } from 'astro:assets';
 import logo from '../../logo.png';
 import { content } from '../data/site';
 
+const home = Astro.url.pathname === '/' ? '' : '/';
 const links = [
-  { href: '#beranda', label: 'Beranda' },
-  { href: '#produk', label: 'Produk' },
-  { href: '#layanan', label: 'Layanan' },
-  { href: '#pemesanan', label: 'Pemesanan' },
-  ...(content.projects.length ? [{ href: '#proyek', label: 'Portofolio' }] : []),
+  { href: `${home}#beranda`, label: 'Beranda' },
+  { href: `${home}#produk`, label: 'Produk' },
+  { href: `${home}#layanan`, label: 'Layanan' },
+  { href: `${home}#pemesanan`, label: 'Pemesanan' },
+  ...(content.projects.length ? [{ href: `${home}#proyek`, label: 'Portofolio' }] : []),
+  { href: '/artikel/', label: 'Artikel' },
 ];
 ---
 
 <header class="site-header" id="beranda">
   <div class="shell header-inner">
-    <a class="brand" href="#beranda" aria-label="Pacific Sports — beranda">
+    <a class="brand" href={`${home}#beranda`} aria-label="Pacific Sports — beranda">
       <Image src={logo} alt="Pacific Sports" width={220} widths={[220, 440]} sizes="220px" format="webp" quality={85} loading="eager" />
     </a>
     <nav class="desktop-nav" aria-label="Navigasi utama">
       {links.map(({ href, label }) => <a href={href}>{label}</a>)}
     </nav>
-    <a class="button button-navy header-contact" href="#kontak">
+    <a class="button button-navy header-contact" href={`${home}#kontak`}>
       Kontak <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg>
     </a>
     <details class="mobile-menu">
       <summary>Menu <span class="menu-icon" aria-hidden="true"></span></summary>
       <nav aria-label="Navigasi seluler">
         {links.map(({ href, label }) => <a href={href}>{label}</a>)}
-        <a href="#kontak">Kontak</a>
+        <a href={`${home}#kontak`}>Kontak</a>
       </nav>
     </details>
   </div>

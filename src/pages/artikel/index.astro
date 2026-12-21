@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { articles } from '../../data/articles';
+---
+
+<Base
+  title="Artikel Jaring dan Pemasangan | Pacific Sports"
+  description="Panduan Pacific Sports untuk memilih jaring futsal, jaring pengaman, dan kasa serta menyiapkan penawaran pemasangan di Bekasi."
+>
+  <Header />
+  <main id="main" class="section" tabindex="-1">
+    <div class="shell">
+      <h1 class="section-title">Artikel Jaring</h1>
+      <p class="section-intro">Panduan memilih jenis jaring, mencatat ukuran, dan meminta penawaran untuk kebutuhan Anda.</p>
+      <div class="service-list article-list">
+        {articles.map((article) => (
+          <article class="service-row">
+            <h2><a href={`/artikel/${article.slug}/`}>{article.title}</a></h2>
+            <p>{article.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
